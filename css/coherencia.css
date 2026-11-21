@@ -123,6 +123,43 @@ html[data-theme="dark"] .aviso-example { --av-accent: var(--amber); --av-line: v
 .info-stat .aviso-compact { margin-top: .75rem; }
 
 /* =========================================================
+   1c · Esquema de ciclo en Entender (círculo vicioso de la presión alta)
+   Adaptado del esquema del equipo de México al estilo de la página: tarjetas con radio de 10 px,
+   número "01" como en el resto de Entender y flechas en sentido horario alrededor de "Se repite".
+   ========================================================= */
+.learn-cycle { margin: 2rem 0 0; padding: clamp(1.1rem, 3vw, 1.6rem); border-radius: 16px; background: var(--cl-sky); }
+.learn-cycle > h3 { margin: 0 0 1.1rem; font-size: 1.2rem; color: var(--ink); }
+.cycle-wrap { position: relative; }
+.cycle-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem 3rem; }
+.cycle-step { position: relative; padding: 1rem 1.1rem; border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.cycle-step .learn-mono { display: block; margin-bottom: .3rem; font-size: .875rem; font-weight: 700; color: var(--blue); }
+.cycle-step strong { display: block; font-size: 1rem; color: var(--ink); }
+.cycle-step p { margin: .3rem 0 0; font-size: .9375rem; line-height: 1.5; color: var(--text); }
+/* Orden en sentido horario: 1 arriba-izq, 2 arriba-der, 3 abajo-der, 4 abajo-izq. */
+.cycle-1 { grid-area: 1 / 1; } .cycle-2 { grid-area: 1 / 2; } .cycle-3 { grid-area: 2 / 2; } .cycle-4 { grid-area: 2 / 1; }
+.cycle-step::after { position: absolute; font: 700 1.5rem/1 var(--sans); color: var(--cl-blue); }
+html[data-theme="dark"] .cycle-step::after { color: var(--blue); }
+.cycle-1::after { content: "→"; right: -2.1rem; top: 50%; transform: translateY(-50%); }
+.cycle-2::after { content: "↓"; bottom: -2.1rem; left: 50%; transform: translateX(-50%); }
+.cycle-3::after { content: "←"; left: -2.1rem; top: 50%; transform: translateY(-50%); }
+.cycle-4::after { content: "↑"; top: -2.1rem; left: 50%; transform: translateX(-50%); }
+.cycle-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1;
+  display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .8rem; border-radius: 999px;
+  background: var(--cl-blue); color: #fff; font-size: .875rem; font-weight: 700; white-space: nowrap;
+}
+html[data-theme="dark"] .cycle-center { background: #1f5f74; }
+.learn-cycle figcaption { margin-top: 1.1rem; font-size: .9375rem; color: var(--text); }
+/* Celular: en columna, flechas hacia abajo y el aviso de que vuelve a empezar al final. */
+@media (max-width: 640px) {
+  .cycle-list { grid-template-columns: 1fr; gap: 2.2rem; }
+  .cycle-1, .cycle-2, .cycle-3, .cycle-4 { grid-area: auto; }
+  .cycle-step::after { content: "↓" !important; inset: auto auto -1.9rem 50% !important; transform: translateX(-50%) !important; }
+  .cycle-4::after { content: none !important; }
+  .cycle-center { position: static; transform: none; margin-top: 1rem; }
+}
+
+/* =========================================================
    2 · Infografías: "Del azúcar en la sangre al filtro del riñón"
    ========================================================= */
 

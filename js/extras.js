@@ -163,7 +163,9 @@ function linkTerms(root) {
       button.type = 'button'; button.className = 'term'; button.dataset.term = term.index; button.textContent = after.nodeValue;
       button.setAttribute('aria-expanded', 'false');
       after.replaceWith(button);
-      nodes.push(rest);
+      // Se revisa también el texto que quedó antes del término (node) y el que quedó después (rest):
+      // antes solo se revisaba el de después, y «Anemia renal: … eritropoyetina» dejaba sin enlazar «Anemia renal».
+      nodes.push(node, rest);
       break;
     }
   }

@@ -1186,6 +1186,45 @@
       "def": "Etapa más avanzada de la enfermedad renal crónica (estadio 5); requiere diálisis o trasplante.",
       "alt": "End-stage kidney disease",
       "draft": true
+    },
+    {
+      "term": "Cetoacidosis diabética",
+      "aliases": [
+        "cetoacidosis"
+      ],
+      "def": "Complicación grave de la diabetes: por falta de insulina, el cuerpo produce ácidos (cetonas) que se acumulan en la sangre. Necesita atención de urgencia.",
+      "alt": "Diabetic ketoacidosis",
+      "draft": true
+    },
+    {
+      "term": "Sepsis",
+      "def": "Reacción muy grave del cuerpo a una infección, que puede dañar varios órganos, entre ellos los riñones. Es una urgencia médica.",
+      "alt": "Sepsis",
+      "draft": true
+    },
+    {
+      "term": "Electrocardiograma",
+      "aliases": [
+        "ECG"
+      ],
+      "def": "Prueba sencilla que registra la actividad eléctrica del corazón. Muestra, por ejemplo, si el potasio alto está alterando su ritmo.",
+      "alt": "Electrocardiogram (ECG)",
+      "draft": true
+    },
+    {
+      "term": "Infarto",
+      "def": "Daño de una parte del corazón cuando una arteria se tapa y deja de llegarle sangre. Es una urgencia médica.",
+      "alt": "Heart attack",
+      "draft": true
+    },
+    {
+      "term": "Falla cardiaca",
+      "aliases": [
+        "insuficiencia cardiaca"
+      ],
+      "def": "El corazón no bombea la sangre con la fuerza necesaria. Puede causar cansancio, falta de aire e hinchazón.",
+      "alt": "Heart failure",
+      "draft": true
     }
   ],
   "infoGlossaryNote": "Definiciones para estudio; la revisión académica está pendiente.",
@@ -1670,7 +1709,7 @@
       "title": "Lo que puede venir después.",
       "accent": "",
       "highlight": "puede venir después",
-      "draft": "adaptado por el equipo de diseño desde la presentación de México (nov. 2026), por validar",
+      "draft": "revisado por el equipo del Tecnológico de Monterrey (21-nov-2026), por validar",
       "author": "Equipo de México",
       "blocks": [
         {
@@ -1681,30 +1720,53 @@
       ],
       "columns": [
         {
-          "title": "Agudas: aparecen de golpe",
+          "title": "Agudas: aparecen de golpe, en días o pocas semanas",
           "items": [
-            "Lesión renal aguda: el riñón deja de funcionar bien de forma repentina. En personas con diabetes es más frecuente y más grave, y la recuperación puede tardar más. Puede desencadenarse por deshidratación grave, infecciones (como la cetoacidosis o la sepsis), algunos medicamentos, el medio de contraste de ciertos estudios de imagen o la falta de oxígeno. Si no se atiende a tiempo, puede dejar daño permanente.",
-            "Acidosis tubular renal: la diabetes puede alterar señales hormonales que el riñón necesita para eliminar el potasio y algunos ácidos. Esas sustancias se acumulan y alteran el funcionamiento del cuerpo.",
-            "Hiperpotasemia (potasio alto en la sangre): el exceso de potasio puede alterar el ritmo eléctrico del corazón. A veces da debilidad muscular o cansancio, y a veces no da síntomas; se detecta con un análisis de sangre."
+            "Lesión renal aguda: el riñón deja de funcionar bien de forma repentina, en cuestión de días. En personas con diabetes es más frecuente y más grave, y la recuperación puede tardar más. Puede desencadenarse por deshidratación grave, infecciones graves como la sepsis, la cetoacidosis diabética, algunos medicamentos, el medio de contraste de ciertos estudios de imagen o la falta de oxígeno. Si no se atiende a tiempo, puede dejar daño permanente.",
+            "Acidosis tubular renal: la diabetes puede alterar señales hormonales que el riñón necesita para eliminar el potasio y algunos ácidos. Si no se eliminan, se acumulan y alteran el funcionamiento del cuerpo.",
+            "Hiperpotasemia (potasio alto en la sangre): el exceso de potasio puede alterar el ritmo eléctrico del corazón. A veces da debilidad muscular o cansancio, y a veces no da síntomas; se detecta con un análisis de sangre o con un electrocardiograma."
           ]
         },
         {
           "title": "Crónicas: se instalan con el tiempo",
           "items": [
-            "Enfermedad renal terminal (estadio 5): los riñones casi no cumplen su función. Se acumulan desechos y líquido, se altera el potasio y sube la presión arterial. En esta etapa se necesita diálisis o trasplante.",
+            "Enfermedad renal crónica: el riñón se va dañando y limpia cada vez peor la sangre. Se acumulan desechos y líquido, se altera el potasio y sube la presión arterial. Si el daño avanza mucho, llega a una etapa terminal (estadio 5) en la que se necesita diálisis o trasplante.",
             "Anemia renal: los riñones dañados producen menos eritropoyetina, la hormona que estimula la formación de glóbulos rojos. Causa cansancio, palidez, mareos y sensación de falta de aire.",
-            "Hipertensión arterial secundaria: los riñones dañados retienen agua y sal y regulan peor los vasos sanguíneos, y la presión sube. A su vez, la presión alta daña más el riñón: es un círculo vicioso.",
-            "Enfermedad cardiovascular: el líquido retenido hace trabajar más al corazón, los desechos acumulados inflaman los vasos sanguíneos y el depósito de calcio endurece las arterias."
+            "Hipertensión arterial secundaria: los riñones dañados retienen agua y sal y regulan peor los vasos sanguíneos, y la presión sube. A su vez, la presión alta daña más el riñón, el corazón y los vasos por donde circula la sangre: es un círculo vicioso.",
+            "Enfermedad cardiovascular: el líquido retenido hace trabajar más al corazón, los desechos acumulados inflaman los vasos sanguíneos y el depósito de calcio endurece las arterias, lo que puede provocar un infarto."
           ]
         }
       ],
-      "note": "La detección temprana, el control de la glucosa y la presión, y el seguimiento frecuente ayudan a frenar el avance y a evitar estas complicaciones. Evita la automedicación: consulta a tu equipo de salud antes de tomar cualquier medicamento, incluso los de venta libre.",
+      "note": "La detección temprana, el control de la glucosa y de la presión arterial y el seguimiento frecuente ayudan a frenar el avance y a evitar estas complicaciones. Evita la automedicación: consulta a tu equipo de salud antes de tomar cualquier medicamento, incluso los que te recomiende un familiar, un amigo o internet (redes sociales, Google) y los que se compran sin receta.",
       "sources": [
         "Advani, 2020",
         "Infante et al., 2023",
         "American Diabetes Association Professional Practice Committee, 2026",
         "Taal et al., Brenner and Rector's The Kidney, 2012"
-      ]
+      ],
+      "cycle": {
+        "title": "El círculo vicioso de la presión alta",
+        "center": "Se repite",
+        "steps": [
+          {
+            "title": "El riñón se daña",
+            "text": "Filtra peor y retiene agua y sal."
+          },
+          {
+            "title": "Sube la presión",
+            "text": "Hay más líquido en los vasos y estos se estrechan."
+          },
+          {
+            "title": "La presión golpea",
+            "text": "Daña más el riñón, el corazón y las arterias."
+          },
+          {
+            "title": "El daño avanza",
+            "text": "El riñón empeora y la presión sube todavía más."
+          }
+        ],
+        "note": "Mantener la presión en la meta que indique tu equipo de salud ayuda a romper el círculo."
+      }
     },
     {
       "id": "prevencion",
@@ -2355,11 +2417,11 @@
     },
     {
       "id": "complicaciones",
-      "key": "Si la nefropatía avanza, puede traer otros problemas en el riñón, la sangre y el corazón.",
+      "key": "Si la nefropatía diabética avanza, puede traer otros problemas en el riñón, la sangre y el corazón.",
       "summary": [
-        "Agudas: lesión renal aguda, acidosis tubular renal y potasio alto.",
-        "Crónicas: enfermedad renal terminal, anemia, presión alta y enfermedad del corazón.",
-        "Detectar a tiempo y seguir el tratamiento ayuda a evitarlas."
+        "Agudas: lesión renal aguda, acidosis tubular renal y potasio alto en la sangre.",
+        "Crónicas: enfermedad renal crónica, anemia y enfermedades del corazón (presión alta, falla cardiaca, infartos, etc.).",
+        "Detectar a tiempo y seguir el tratamiento puede ayudar a evitar complicaciones."
       ]
     },
     {
