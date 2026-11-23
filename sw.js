@@ -1,10 +1,11 @@
 // Caché limitada a la interfaz. JSON de contenido y archivo autónomo quedan fuera.
-const CACHE='coil-ui-v5-17-20261121';
+const CACHE='coil-ui-v5-18-20261123';
 const FILES=[
   "./",
   "./index.html",
   "js/animations.js",
   "js/app.js",
+  "js/intro.js",
   "js/scroll-motion.js",
   "js/vendor/gsap.min.js",
   "js/vendor/ScrollTrigger.min.js",
@@ -53,6 +54,7 @@ const FILES=[
   "js/ui.js",
   "js/workspace.js",
   "css/base.css",
+  "css/intro.css",
   "css/components.css",
   "css/extensions.css",
   "css/layout.css",

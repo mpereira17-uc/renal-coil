@@ -2566,5 +2566,10 @@
   "avisoConceptTitle": "Simulación educativa",
   "avisoConceptText": "Muestra la idea general. No sirve para diagnosticar ni para decidir un tratamiento.",
   "avisoReviewText": "Lo escribieron estudiantes de medicina y lo están revisando profesionales de salud.",
-  "avisoSourcesText": "Las fuentes están citadas; falta la revisión final del equipo académico del proyecto."
+  "avisoSourcesText": "Las fuentes están citadas; falta la revisión final del equipo académico del proyecto.",
+  "introLabel": "Bienvenida a Renal COIL",
+  "introCopy": "Tus riñones filtran la sangre todo el día. Con diabetes, ese filtro necesita cuidado.",
+  "introNote": "Glomérulo: la unidad que filtra dentro del riñón",
+  "introEnter": "Filtrar y entrar",
+  "introSkip": "Saltar"
 }

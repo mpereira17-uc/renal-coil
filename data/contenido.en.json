@@ -2566,5 +2566,10 @@
   "avisoConceptTitle": "Educational simulation",
   "avisoConceptText": "It shows the general idea. It cannot be used to diagnose or to decide on a treatment.",
   "avisoReviewText": "Written by medical students and being reviewed by health professionals.",
-  "avisoSourcesText": "Sources are cited; the project's academic team still has to do the final review."
+  "avisoSourcesText": "Sources are cited; the project's academic team still has to do the final review.",
+  "introLabel": "Welcome to Renal COIL",
+  "introCopy": "Your kidneys filter your blood all day long. With diabetes, that filter needs care.",
+  "introNote": "Glomerulus: the filtering unit inside the kidney",
+  "introEnter": "Filter and enter",
+  "introSkip": "Skip"
 }
