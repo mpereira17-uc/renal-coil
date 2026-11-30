@@ -4745,7 +4745,7 @@ html{overflow-x:clip}
   .learn-index a{padding:.45rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem;background:var(--surface)}
   .learn-progress{display:none}
   .learn-steps{grid-template-columns:1fr}
-  .learn-steps-scene{top:calc(var(--header-height) + .5rem);z-index:1;background:inherit}
+  .learn-steps-scene{top:calc(var(--header-height) + .5rem);z-index:1;background:inherit;overflow:hidden;padding-top:2.2rem}
   .learn-glomerulus svg{max-width:190px}
   .learn-step-list{padding-bottom:4rem}
   .learn-timeline ol{grid-template-columns:1fr;gap:0}
@@ -4754,7 +4754,7 @@ html{overflow-x:clip}
   .learn-timeline li{padding:0 0 1.3rem 3rem}
   .learn-columns{grid-template-columns:1fr}
 }
-@media (max-width:960px){.learn-chapter.is-dark .learn-steps-scene{background:#4b1932;border-radius:0 0 18px 18px;padding:.4rem 0}}
+@media (max-width:960px){.learn-chapter.is-dark .learn-steps-scene{background:#4b1932;border-radius:0 0 18px 18px;padding:2.2rem 0 .4rem;box-shadow:0 -1px 0 #4b1932}}
 [data-motion="reduced"] .lg-pour-flow{animation:none}
 [data-motion="reduced"] .lg-sugar{display:none}
 @media print{.learn-index,.learn-ghost,.learn-steps-scene{display:none}.learn-chapter.is-dark{background:none;color:#000}.learn-head,.learn-stat,.learn-column,.learn-card,.learn-step,.learn-timeline{opacity:1!important;transform:none!important}}
