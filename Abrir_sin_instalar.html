@@ -8746,10 +8746,10 @@ function initExtras() {
 return {initExtras};
 };
 factories["js/intro.js"] = ()=>{
-// Intro «Filtrar y entrar»: aparece una sola vez, antes de la bienvenida de idioma y datos.
+// Intro «Filtrar y entrar»: aparece cada vez que se abre la página, antes de la bienvenida de idioma y datos.
 // La sangre (puntos rojos y blancos) pasa por un glomérulo y sale limpia; al terminar, la página
 // se abre en círculo. Con «Reducir movimiento» todo queda quieto y la salida es inmediata.
-// Para verla otra vez: borrar la clave KEY de localStorage o abrir con ?intro.
+// Se omite con ?sinbienvenida. KEY solo registra que ya se vio alguna vez.
 const { t } = getModule("js/i18n.js");
 const { getRecovery } = getModule("js/store.js");
 const { isReducedMotion } = getModule("js/preferences.js");
@@ -8757,7 +8757,6 @@ const { isReducedMotion } = getModule("js/preferences.js");
 const KEY = 'renal-intro-vista';
 const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#146d88"/><path d="M23 7C9 5 4 23 14 31c6 5 13-1 10-7-6-1-6-7-2-10 4-2 5-6 1-7Z" fill="#fff"/><path d="M24 16c5 0 6 7 6 14" fill="none" stroke="#fff" stroke-width="2"/></svg>';
 
-function seen() { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } }
 function markSeen() { try { localStorage.setItem(KEY, '1'); } catch { /* sin almacenamiento */ } }
 
 function loops() {
@@ -8771,7 +8770,7 @@ function loops() {
 
 function initIntro() {
   const params = new globalThis.URLSearchParams(location.search);
-  if (!params.has('intro') && (seen() || params.has('sinbienvenida') || getRecovery() || location.hash === '#presentacion-espera')) return;
+  if (!params.has('intro') && (params.has('sinbienvenida') || getRecovery() || location.hash === '#presentacion-espera')) return;
   const still = isReducedMotion();
   const intro = document.createElement('section');
   intro.className = 'intro-filtro';
