@@ -1,0 +1,19 @@
+flowchart TD
+    A([Inicio]) --> B[La persona abre «Nueva revisión»]
+    B --> C[Marca las señales y escribe una nota]
+    C --> D{¿Validación en el navegador?}
+    D -- No --> C
+    D -- Sí --> E[POST /revisiones/nueva]
+    E --> F{¿Señales existen y están activas?<br/>¿Nota ≤ 300 caracteres?}
+    F -- No --> G[422: el formulario vuelve con el error] --> C
+    F -- Sí --> H{¿Alguna señal es urgente?}
+    H -- Sí --> I[Nivel urgente]
+    H -- No --> J{¿Marcó alguna señal?}
+    J -- Sí --> K[Nivel consulta]
+    J -- No --> L[Nivel ninguno]
+    I --> M[Guardar en la base de datos]
+    K --> M
+    L --> M
+    M --> N[Mostrar orientación + hallazgos del dataset UCI]
+    N --> O[Actualizar dashboard]
+    O --> P([Fin])

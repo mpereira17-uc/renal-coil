@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}{{ item.texto }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Estás en"><a href="/senales">Señales</a> › {{ item.texto }}</nav>
+<article class="detalle{% if not item.imagen %} sin-img{% endif %}">
+  {% if item.imagen %}<img class="detalle-img" src="{{ item.imagen }}" alt="Imagen de la señal">{% endif %}
+  <div>
+    <p class="eyebrow"><a href="/categorias/{{ item.categoria_id }}">{{ item.categoria }}</a></p>
+    <h1>{{ item.texto }}</h1>
+    {% if item.estado.value == 'inactivo' %}<p class="alerta aviso">Esta señal está en el histórico.</p>{% endif %}
+    <p>{% if item.urgente %}<span class="chip nivel-urgente">Urgente: buscar atención de inmediato</span>{% else %}<span class="chip nivel-consulta">Comentar con el médico</span>{% endif %}</p>
+    <p class="meta">Marcada en {{ veces }} revisiones activas.</p>
+    <div class="acciones">
+      {% if item.estado.value == 'activo' %}
+      <a class="btn" href="/senales/{{ item.id }}/editar">Editar</a>
+      <form method="post" action="/senales/{{ item.id }}/eliminar" data-confirmar="¿Enviar la señal al histórico?"><button class="btn btn-peligro">Eliminar</button></form>
+      {% else %}
+      <form method="post" action="/senales/{{ item.id }}/restaurar"><button class="btn btn-prim">Restaurar</button></form>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% if comp %}
+<section class="panel">
+  <h2>Hallazgo en el dataset externo</h2>
+  <p>{{ item.hallazgo }}</p>
+  <div class="barras">
+    <div class="barra-fila"><span class="barra-et">Con ERC</span><span class="barra-pista"><span class="barra" style="width: {{ comp.con_erc }}%; background: var(--urg)"></span></span><span class="barra-val">{{ comp.con_erc }} %</span></div>
+    <div class="barra-fila"><span class="barra-et">Sin ERC</span><span class="barra-pista"><span class="barra" style="width: {{ comp.sin_erc }}%"></span></span><span class="barra-val">{{ comp.sin_erc }} %</span></div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

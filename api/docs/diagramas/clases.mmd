@@ -1,0 +1,56 @@
+classDiagram
+    direction LR
+    class Categoria {
+        +int id
+        +str titulo
+        +str descripcion
+        +str imagen
+        +Estado estado
+    }
+    class Senal {
+        +str id
+        +str texto
+        +bool urgente
+        +str variable_dataset
+        +str imagen
+        +Estado estado
+        +int categoria_id
+        +hallazgo() str
+    }
+    class Revision {
+        +int id
+        +datetime fecha
+        +Nivel nivel
+        +str mensaje
+        +str nota
+        +Estado estado
+        +evaluar(senales)
+    }
+    class RevisionSenal {
+        +int revision_id
+        +str senal_id
+    }
+    class Estado {
+        <<enumeration>>
+        activo
+        inactivo
+    }
+    class Nivel {
+        <<enumeration>>
+        ninguno
+        consulta
+        urgente
+    }
+    class DatasetUCI {
+        <<servicio>>
+        +resumen() dict
+        +comparacion(variable) dict
+        +hallazgo(variable) str
+    }
+    Categoria "1" --> "0..*" Senal : agrupa
+    Revision "0..*" -- "0..*" Senal : marca
+    RevisionSenal .. Revision
+    RevisionSenal .. Senal
+    Senal ..> DatasetUCI : se enriquece con
+    Revision ..> Nivel
+    Senal ..> Estado

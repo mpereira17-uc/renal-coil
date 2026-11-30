@@ -1,0 +1,10 @@
+id,texto,categoria_id,urgente,variable_dataset,estado
+orina_espuma,Orina con espuma persistente,1,false,al,activo
+orina_noche,Orinar más veces de noche,1,false,,activo
+hinchazon,Hinchazón nueva o persistente en pies o tobillos,2,false,pe,activo
+cansancio,Cansancio o palidez que no mejora con el descanso,2,false,ane,activo
+apetito,Pérdida de apetito o náuseas frecuentes,4,false,appet,activo
+presion_alta,Presión arterial más alta de lo habitual,4,false,htn,activo
+respirar,Dificultad intensa para respirar,3,true,,activo
+confusion,Confusión o mucho sueño de repente,3,true,,activo
+picazon,Picazón en la piel sin causa clara,2,false,,inactivo

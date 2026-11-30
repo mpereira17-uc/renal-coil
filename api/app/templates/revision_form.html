@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}{{ 'Editar revisión' if item else 'Nueva revisión' }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Estás en"><a href="/revisiones">Revisiones</a> › {{ 'Editar' if item else 'Nueva' }}</nav>
+<h1>{{ 'Editar revisión' if item else '¿Qué has notado?' }}</h1>
+<p class="lead">Marca lo que ocurre ahora. El servidor calcula el nivel: si marcas una señal urgente, la orientación es urgente.</p>
+{% if err.general %}<p class="alerta error" role="alert">{{ err.general }}</p>{% endif %}
+<form class="formulario ancho" method="post" novalidate data-validar
+      action="{{ '/revisiones/%s/editar'|format(item.id) if item else '/revisiones/nueva' }}">
+  {% for c, lista in categorias %}{% if lista %}
+  <fieldset><legend>{{ c.titulo }}</legend>
+    {% for x in lista %}
+    <label class="check"><input type="checkbox" name="senales" value="{{ x.id }}" {% if x.id in datos.senales %}checked{% endif %}> {{ x.texto }}{% if x.urgente %} <span class="chip nivel-urgente">Urgente</span>{% endif %}</label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}{% endfor %}
+  {{ m.campo_error(err, 'senales') }}
+  <label for="nota">Nota (opcional, máx. 300 caracteres)</label>
+  <textarea id="nota" name="nota" maxlength="300" rows="3" data-contador>{{ datos.nota }}</textarea>
+  {{ m.campo_error(err, 'nota') }}
+  <div class="acciones"><button class="btn btn-prim" type="submit">Ver orientación</button><a class="btn" href="/revisiones">Cancelar</a></div>
+</form>
+{% endblock %}

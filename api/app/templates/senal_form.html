@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}{{ 'Editar señal' if item else 'Nueva señal' }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Estás en"><a href="/senales">Señales</a> › {{ 'Editar' if item else 'Nueva' }}</nav>
+<h1>{{ 'Editar señal' if item else 'Nueva señal' }}</h1>
+{% if err.general %}<p class="alerta error" role="alert">{{ err.general }}</p>{% endif %}
+<form class="formulario" method="post" enctype="multipart/form-data" novalidate data-validar
+      action="{{ '/senales/%s/editar'|format(item.id) if item else '/senales/nueva' }}">
+  {% if not item %}
+  <label for="id">Identificador <span class="req">*</span></label>
+  <input id="id" name="id" required minlength="3" maxlength="40" pattern="[a-z][a-z_]*" value="{{ datos.get('id') or '' }}" aria-describedby="ayuda-id err-id" data-slug-de="texto">
+  <p class="ayuda" id="ayuda-id">Solo minúsculas y guion bajo, por ejemplo: orina_oscura.</p>
+  {{ m.campo_error(err, 'id') }}
+  {% endif %}
+  <label for="texto">Texto de la señal <span class="req">*</span></label>
+  <input id="texto" name="texto" required minlength="5" maxlength="120" value="{{ datos.get('texto') or '' }}" aria-describedby="err-texto">
+  {{ m.campo_error(err, 'texto') }}
+  <label for="categoria_id">Categoría <span class="req">*</span></label>
+  <select id="categoria_id" name="categoria_id" required>
+    <option value="">Elige una categoría</option>
+    {% for c in categorias %}<option value="{{ c.id }}" {% if datos.get('categoria_id')|string == c.id|string %}selected{% endif %}>{{ c.titulo }}</option>{% endfor %}
+  </select>
+  {{ m.campo_error(err, 'categoria_id') }}
+  <label class="check"><input type="checkbox" name="urgente" {% if datos.get('urgente') in (True, 'on') %}checked{% endif %}> Es urgente (requiere atención inmediata)</label>
+  <label for="variable_dataset">Relacionar con el dataset externo</label>
+  <select id="variable_dataset" name="variable_dataset">
+    <option value="">Sin relación</option>
+    {% for k, v in variables.items() %}<option value="{{ k }}" {% if datos.get('variable_dataset') == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select>
+  <label for="imagen">Imagen (PNG, JPG o WEBP, máx. 2 MB)</label>
+  <input id="imagen" name="imagen" type="file" accept="image/png,image/jpeg,image/webp" data-max="2097152">
+  {% if item and item.imagen %}<img class="previa" src="{{ item.imagen }}" alt="Imagen actual">{% endif %}
+  <div class="acciones"><button class="btn btn-prim" type="submit">Guardar</button><a class="btn" href="/senales">Cancelar</a></div>
+</form>
+{% endblock %}

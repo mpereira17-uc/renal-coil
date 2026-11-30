@@ -15,3 +15,5 @@ wrangler.jsonc
 .assetsignore
 .gitignore
 publicar
+api
+render.yaml

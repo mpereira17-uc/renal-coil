@@ -1,0 +1,10 @@
+flowchart LR
+    API((FastAPI)) --> C["/api/categorias"]
+    API --> S["/api/senales"]
+    API --> R["/api/revisiones"]
+    API --> X["/api/buscar · /api/estadisticas · /api/dataset"]
+    API --> W[Páginas HTML]
+    C --> C1[GET lista · POST crear<br/>GET/PUT/DELETE id<br/>PATCH restaurar · POST imagen]
+    S --> S1[GET lista con filtros<br/>POST crear · GET/PUT/DELETE id<br/>PATCH restaurar · POST imagen]
+    R --> R1[GET lista por nivel<br/>POST crear · GET/PUT/DELETE id<br/>PATCH restaurar]
+    W --> W1["/ · /categorias · /senales<br/>/revisiones · /dashboard · /buscar"]

@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}Revisión {{ item.id }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Estás en"><a href="/revisiones">Revisiones</a> › {{ item.fecha|fecha('%d/%m/%Y') }}</nav>
+<div class="resultado nivel-fondo-{{ item.nivel.value }}">
+  <p class="eyebrow">Orientación</p>
+  <h1>{{ item.mensaje }}</h1>
+  <p>{{ m.nivel(item.nivel) }} · {{ item.fecha|fecha('%d/%m/%Y %H:%M') }}</p>
+</div>
+{% if item.estado.value == 'inactivo' %}<p class="alerta aviso">Esta revisión está en el histórico.</p>{% endif %}
+{% if item.nota %}<p><strong>Nota:</strong> {{ item.nota }}</p>{% endif %}
+<h2>Señales marcadas</h2>
+<ul class="lista">
+  {% for x in senales %}<li><a href="/senales/{{ x.id }}">{{ x.texto }}</a>{% if x.urgente %} <span class="chip nivel-urgente">Urgente</span>{% endif %}
+    {% if x.hallazgo %}<p class="pequeno">{{ x.hallazgo }}</p>{% endif %}</li>
+  {% else %}<li class="vacio">No se marcaron señales.</li>{% endfor %}
+</ul>
+<div class="acciones">
+  {% if item.estado.value == 'activo' %}
+  <a class="btn" href="/revisiones/{{ item.id }}/editar">Editar</a>
+  <form method="post" action="/revisiones/{{ item.id }}/eliminar" data-confirmar="¿Enviar la revisión al histórico?"><button class="btn btn-peligro">Eliminar</button></form>
+  {% else %}
+  <form method="post" action="/revisiones/{{ item.id }}/restaurar"><button class="btn btn-prim">Restaurar</button></form>
+  {% endif %}
+</div>
+<p class="pequeno">Esta orientación es educativa y no reemplaza la valoración de un profesional de la salud.</p>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}Dashboard{% endblock %}
+{% block contenido %}
+<h1>Dashboard</h1>
+<p class="lead">Estadísticas de las revisiones registradas y hallazgos del dataset externo.</p>
+<section class="kpis" aria-label="Resumen">
+  <div class="kpi"><strong>{{ est.total_revisiones }}</strong><span>revisiones activas</span></div>
+  <div class="kpi"><strong>{{ est.por_nivel.urgente }}</strong><span>urgentes</span></div>
+  <div class="kpi"><strong>{{ est.por_nivel.consulta }}</strong><span>para consulta</span></div>
+  <div class="kpi"><strong>{{ est.pct_urgente }} %</strong><span>proporción urgente</span></div>
+</section>
+<div class="paneles">
+  <section class="panel">
+    <h2>Revisiones por nivel</h2>
+    {% set total = est.total_revisiones or 1 %}
+    {% set u = 100 * est.por_nivel.urgente / total %}{% set c = 100 * est.por_nivel.consulta / total %}
+    <div class="dona" role="img" aria-label="Urgente {{ est.por_nivel.urgente }}, consulta {{ est.por_nivel.consulta }}, ninguno {{ est.por_nivel.ninguno }}"
+         style="background: conic-gradient(var(--urg) 0 {{ u }}%, var(--cons) {{ u }}% {{ u + c }}%, var(--ok) {{ u + c }}% 100%)"><span>{{ est.total_revisiones }}</span></div>
+    <ul class="leyenda"><li><i style="background: var(--urg)"></i>Urgente: {{ est.por_nivel.urgente }}</li><li><i style="background: var(--cons)"></i>Consulta: {{ est.por_nivel.consulta }}</li><li><i style="background: var(--ok)"></i>Ninguno: {{ est.por_nivel.ninguno }}</li></ul>
+  </section>
+  <section class="panel">
+    <h2>Señales más marcadas</h2>
+    {{ m.barras(est.senales_mas_marcadas, 'senal', 'veces') }}
+  </section>
+  <section class="panel ancho">
+    <h2>Revisiones acumuladas en el tiempo</h2>
+    {% set pts = est.por_dia %}{% set mx = (pts|map(attribute='acumulado')|max) if pts else 1 %}{% set n = (pts|length - 1) or 1 %}
+    <svg class="linea" viewBox="0 0 1000 220" role="img" aria-label="Revisiones acumuladas por día">
+      {% for g in [0, 0.5, 1] %}<line x1="40" x2="980" y1="{{ 180 - 150 * g }}" y2="{{ 180 - 150 * g }}" class="eje"/><text x="30" y="{{ 184 - 150 * g }}" class="et et-y">{{ (mx * g)|round|int }}</text>{% endfor %}
+      {% if pts|length > 1 %}
+      <polygon class="area" points="40,180 {% for p in pts %}{{ 40 + loop.index0 * 940 / n }},{{ 180 - 150 * p.acumulado / mx }} {% endfor %}980,180"/>
+      <polyline fill="none" class="trazo" points="{% for p in pts %}{{ 40 + loop.index0 * 940 / n }},{{ 180 - 150 * p.acumulado / mx }} {% endfor %}"/>
+      {% endif %}
+      {% for p in pts %}{% set x = 40 + loop.index0 * 940 / n %}
+      <circle cx="{{ x }}" cy="{{ 180 - 150 * p.acumulado / mx }}" r="5" class="punto"><title>{{ p.dia }}: {{ p.revisiones }} nueva(s), {{ p.acumulado }} en total</title></circle>
+      <text x="{{ x }}" y="205" class="et">{{ p.dia[8:] }}/{{ p.dia[5:7] }}</text>
+      {% endfor %}
+    </svg>
+  </section>
+  <section class="panel ancho">
+    <h2>Dataset externo: pacientes con y sin enfermedad renal crónica</h2>
+    <p class="pequeno">UCI Chronic Kidney Disease: {{ est.dataset.resumen.total }} pacientes ({{ est.dataset.resumen.con_erc }} con ERC y {{ est.dataset.resumen.sin_erc }} sin ERC). Porcentaje con cada hallazgo.</p>
+    <div class="tabla-envoltura">
+    <table class="tabla comparar">
+      <thead><tr><th>Hallazgo</th><th>Con ERC</th><th>Sin ERC</th></tr></thead>
+      <tbody>{% for c in est.dataset.comparacion %}
+        <tr><td>{{ c.nombre }}</td>
+          <td><span class="mini"><span style="width: {{ c.con_erc }}%; background: var(--urg)"></span></span> {{ c.con_erc }} %</td>
+          <td><span class="mini"><span style="width: {{ c.sin_erc }}%"></span></span> {{ c.sin_erc }} %</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

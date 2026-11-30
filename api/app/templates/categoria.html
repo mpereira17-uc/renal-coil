@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}{{ item.titulo }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Estás en"><a href="/categorias">Categorías</a> › {{ item.titulo }}</nav>
+<article class="detalle{% if not item.imagen %} sin-img{% endif %}">
+  {% if item.imagen %}<img class="detalle-img" src="{{ item.imagen }}" alt="Imagen de la categoría {{ item.titulo }}">{% endif %}
+  <div>
+    <h1>{{ item.titulo }}</h1>
+    {% if item.estado.value == 'inactivo' %}<p class="alerta aviso">Esta categoría está en el histórico.</p>{% endif %}
+    <p class="lead">{{ item.descripcion }}</p>
+    <div class="acciones">
+      {% if item.estado.value == 'activo' %}
+      <a class="btn" href="/categorias/{{ item.id }}/editar">Editar</a>
+      <a class="btn" href="/senales/nueva?categoria_id={{ item.id }}">Añadir señal</a>
+      <form method="post" action="/categorias/{{ item.id }}/eliminar" data-confirmar="¿Enviar la categoría al histórico?"><button class="btn btn-peligro">Eliminar</button></form>
+      {% else %}
+      <form method="post" action="/categorias/{{ item.id }}/restaurar"><button class="btn btn-prim">Restaurar</button></form>
+      {% endif %}
+    </div>
+  </div>
+</article>
+<h2>Señales de esta categoría</h2>
+<ul class="lista">
+  {% for x in senales %}<li><a href="/senales/{{ x.id }}">{{ x.texto }}</a>{% if x.urgente %} <span class="chip nivel-urgente">Urgente</span>{% endif %}</li>
+  {% else %}<li class="vacio">Sin señales activas.</li>{% endfor %}
+</ul>
+{% endblock %}

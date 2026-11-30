@@ -1,0 +1,11 @@
+flowchart LR
+    Dev[Equipo<br/>git push] --> GH[(GitHub<br/>mpereira17-uc/renal-coil)]
+    GH -- Actions --> CI[CI: eslint, vitest,<br/>pytest del API]
+    GH -- push a main --> CF[Cloudflare Workers<br/>sitio educativo estático]
+    GH -- Blueprint render.yaml --> RD[Render<br/>Python 3.12 + Uvicorn]
+    RD --> APP[FastAPI<br/>HTML Jinja2 + API JSON]
+    APP --> DB[(SQLite o PostgreSQL<br/>DATABASE_URL)]
+    APP --> UP["/static/uploads<br/>imágenes"]
+    APP --> DS[(Dataset UCI CKD<br/>kidney_disease.csv)]
+    U[Navegador, celular,<br/>curl o Postman] --> CF
+    U --> APP

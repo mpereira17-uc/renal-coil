@@ -1,0 +1,13 @@
+# Despliegue del API FastAPI (carpeta api/) en Render. El sitio estático sigue en Cloudflare.
+services:
+  - type: web
+    name: renal-coil-api
+    runtime: python
+    plan: free
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/estadisticas
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
