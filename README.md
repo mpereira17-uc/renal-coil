@@ -77,11 +77,11 @@ cd api && pip install -r requirements.txt && uvicorn app.main:app --reload
 
 **Universidad Católica de Colombia**
 
-| Persona | Aporte |
-| --- | --- |
-| Mathew Pereira Uribe | Versión base del sitio y estructura del repositorio |
-| Gabriel Betancourt | Complementa el proyecto _(área por definir)_ |
-| Laura | Complementa el proyecto _(área por definir)_ |
+| Persona | Rol | Aporte |
+| --- | --- | --- |
+| Mathew Pereira Uribe | Desarrollador y estructura | Versión base del sitio, estructura del repositorio y back end con FastAPI (`api/`) |
+| Laura Valentina Vásquez Prieto | Diseñadora | Interfaz y experiencia de uso: páginas, formularios, imágenes y recorrido de la demo |
+| Gabriel Mauricio Betancourt Mesa | Verificador | Pruebas y control de calidad: validaciones, reglas de negocio, pruebas automáticas y revisión antes de publicar |
 
 **Próximamente:** se sumarán al equipo integrantes del **Tecnológico de Monterrey** (México) y de la **Universidad de Florida** (Estados Unidos), socios del proyecto COIL. Sus nombres y áreas se agregarán aquí cuando se unan al repositorio.
 
