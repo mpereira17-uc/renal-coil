@@ -4,7 +4,7 @@ Aplicación web en **FastAPI** para registrar señales de alerta renal en person
 
 > Educativa: no diagnostica ni reemplaza la consulta médica.
 
-**Curso:** Desarrollo de Software · **Profesor:** Sergio Iván Galvis Motoa · **Integrantes:** Mathew Pereira Uribe (67001217), Laura, Gabriel.
+**Curso:** Desarrollo de Software · **Profesor:** Sergio Iván Galvis Motoa · **Integrantes:** Mathew Pereira Uribe (67001217), Laura Valentina Vásquez Prieto (67001090), Gabriel Mauricio Betancourt Mesa (67001723).
 
 ## Cómo ejecutarlo
 
