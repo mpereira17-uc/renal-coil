@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Renal COIL{% endblock %} · Renal COIL</title>
+  <meta name="description" content="Registro de señales de alerta renal en personas con diabetes. Proyecto COIL.">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-top">Información educativa. No reemplaza la consulta médica.</div>
+  <header class="cabecera">
+    <div class="contenedor nav">
+      <a class="marca" href="/"><img src="/static/img/favicon.svg" alt="" width="30" height="30"><span>renal<small>Proyecto COIL</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menú</button>
+      <nav id="menu" class="menu" aria-label="Principal">
+        {% set ruta = request.url.path %}
+        <a href="/" {% if ruta == '/' %}aria-current="page"{% endif %}>Inicio</a>
+        <a href="/categorias" {% if ruta.startswith('/categorias') %}aria-current="page"{% endif %}>Categorías</a>
+        <a href="/senales" {% if ruta.startswith('/senales') %}aria-current="page"{% endif %}>Señales</a>
+        <a href="/revisiones" {% if ruta.startswith('/revisiones') %}aria-current="page"{% endif %}>Revisiones</a>
+        <a href="/dashboard" {% if ruta == '/dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+        <a href="/docs">API</a>
+      </nav>
+      <form class="buscador" action="/buscar" method="get" role="search" data-validar>
+        <label class="oculto" for="q-nav">Buscar</label>
+        <input id="q-nav" name="q" type="search" placeholder="Buscar señales, categorías…" minlength="2" maxlength="60" required value="{{ q if q is defined else '' }}">
+        <button class="btn btn-prim" type="submit">Buscar</button>
+      </form>
+    </div>
+  </header>
+  <main id="contenido" class="contenedor">
+    {% if request.query_params.get('ok') %}<p class="alerta ok" role="status">{{ request.query_params.get('ok') }}</p>{% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Renal COIL</strong> · Universidad Católica de Colombia, Tecnológico de Monterrey y Universidad de Florida.</p>
+      <p>Hecho con FastAPI. Datos externos: UCI Chronic Kidney Disease (CC BY 4.0). <a href="/acerca">Acerca</a> · <a href="https://renal-coil.renalcoil.workers.dev">Sitio educativo</a></p>
+    </div>
+  </footer>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

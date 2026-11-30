@@ -1,0 +1,32 @@
+erDiagram
+    CATEGORIA ||--o{ SENAL : "agrupa"
+    SENAL ||--o{ REVISIONSENAL : "aparece en"
+    REVISION ||--o{ REVISIONSENAL : "marca"
+    CATEGORIA {
+        int id PK
+        varchar titulo UK
+        varchar descripcion
+        varchar imagen
+        varchar estado
+    }
+    SENAL {
+        varchar id PK
+        varchar texto
+        boolean urgente
+        varchar variable_dataset
+        varchar imagen
+        varchar estado
+        int categoria_id FK
+    }
+    REVISION {
+        int id PK
+        datetime fecha
+        varchar nivel
+        varchar mensaje
+        varchar nota
+        varchar estado
+    }
+    REVISIONSENAL {
+        int revision_id PK, FK
+        varchar senal_id PK, FK
+    }

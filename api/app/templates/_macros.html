@@ -1,0 +1,20 @@
+{% macro nivel(n) %}<span class="chip nivel-{{ n.value if n.value is defined else n }}">{{ (n.value if n.value is defined else n)|capitalize }}</span>{% endmacro %}
+{% macro estado_filtro(url, estado, extra='') %}
+<div class="pestanas" role="group" aria-label="Estado">
+  <a href="{{ url }}?estado=activo{{ extra }}" {% if estado == 'activo' %}aria-current="true"{% endif %}>Activos</a>
+  <a href="{{ url }}?estado=inactivo{{ extra }}" {% if estado == 'inactivo' %}aria-current="true"{% endif %}>Histórico</a>
+</div>
+{% endmacro %}
+{% macro campo_error(err, nombre) %}{% if err.get(nombre) %}<p class="error-campo" id="err-{{ nombre }}">{{ err[nombre] }}</p>{% endif %}{% endmacro %}
+{% macro barras(datos, etiqueta, valor, color='var(--prim)', sufijo='') %}
+{% set maximo = (datos|map(attribute=valor)|max) if datos else 1 %}
+<div class="barras">
+  {% for d in datos %}
+  <div class="barra-fila">
+    <span class="barra-et">{{ d[etiqueta] }}</span>
+    <span class="barra-pista"><span class="barra" style="width: {{ (100 * d[valor] / (maximo or 1))|round(1) }}%; background: {{ color }}"></span></span>
+    <span class="barra-val">{{ d[valor] }}{{ sufijo }}</span>
+  </div>
+  {% else %}<p class="vacio">Sin datos todavía.</p>{% endfor %}
+</div>
+{% endmacro %}

@@ -1,0 +1,11 @@
+id,fecha,senales,nota,estado
+1,2026-11-02T09:15:00,,Control de rutina sin molestias,activo
+2,2026-11-04T18:40:00,hinchazon|orina_espuma,Tobillos hinchados al final del día,activo
+3,2026-11-07T07:05:00,hinchazon|respirar,Me falta el aire al subir escaleras,activo
+4,2026-11-10T12:30:00,cansancio|apetito,Cansancio toda la semana,activo
+5,2026-11-12T20:10:00,presion_alta,La presión salió 150/95 en casa,activo
+6,2026-11-15T08:00:00,orina_noche|orina_espuma,Me levanto tres veces a orinar,activo
+7,2026-11-18T10:45:00,,Me siento bien,activo
+8,2026-11-21T16:20:00,confusion|presion_alta,Mi familiar notó confusión,activo
+9,2026-11-24T09:00:00,hinchazon|presion_alta|cansancio,Revisar con la nefróloga,activo
+10,2026-11-26T19:30:00,orina_espuma,Sigue la espuma,inactivo

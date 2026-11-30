@@ -52,6 +52,14 @@ docs/             guías, validación y próximos pasos
 
 La guía completa de edición está en [`LEEME.md`](LEEME.md) y los pendientes en [`docs/PROXIMOS_PASOS.md`](docs/PROXIMOS_PASOS.md).
 
+## Proyecto Integrador: API FastAPI
+
+La carpeta [`api/`](api/README.md) tiene la aplicación en **FastAPI** del curso Desarrollo de Software: base de datos con los modelos Categoría, Señal y Revisión (CRUD y relaciones), páginas HTML con formularios, imágenes, buscador, dashboard y el dataset externo UCI Chronic Kidney Disease. Allí están también los diagramas (clases, actividades, modelo de datos, despliegue y endpoints) y cómo desplegarla.
+
+```
+cd api && pip install -r requirements.txt && uvicorn app.main:app --reload
+```
+
 ## Alcance y decisiones del equipo
 
 **Ya funciona (sin servidor):**

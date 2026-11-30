@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Acerca{% endblock %}
+{% block contenido %}
+<h1>Acerca del proyecto</h1>
+<p class="lead">Renal COIL es un proyecto colaborativo (COIL) entre la Universidad Católica de Colombia, el Tecnológico de Monterrey y la Universidad de Florida sobre nefropatía diabética.</p>
+<h2>Dataset externo</h2>
+<p>Chronic Kidney Disease, UCI Machine Learning Repository (Rubini, Soundarapandian y Eswaran, 2015). DOI <a href="https://doi.org/10.24432/C5G020">10.24432/C5G020</a>, licencia CC BY 4.0. {{ ds.total }} pacientes: {{ ds.con_erc }} con enfermedad renal crónica y {{ ds.sin_erc }} sin ella.</p>
+<h2>Aviso</h2>
+<p>La información es educativa. No calcula diagnósticos ni reemplaza la consulta médica.</p>
+{% endblock %}

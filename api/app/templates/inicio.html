@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Nefropatía diabética</p>
+    <h1>Registra tus señales y sabe <span class="acento">cuándo consultar</span>.</h1>
+    <p class="lead">Marca lo que has notado y el sistema te orienta: sin señales, pedir cita o buscar atención urgente. Cada señal se compara con datos reales de 400 pacientes.</p>
+    <div class="acciones">
+      <a class="btn btn-prim" href="/revisiones/nueva">Hacer una revisión</a>
+      <a class="btn" href="/dashboard">Ver el dashboard</a>
+    </div>
+  </div>
+  <img class="hero-img" src="/static/img/alarma.webp" alt="Médico conversando con una paciente" width="520" height="340">
+</section>
+<section class="kpis" aria-label="Resumen">
+  <div class="kpi"><strong>{{ est.total_categorias }}</strong><span>categorías</span></div>
+  <div class="kpi"><strong>{{ est.total_senales }}</strong><span>señales activas</span></div>
+  <div class="kpi"><strong>{{ est.total_revisiones }}</strong><span>revisiones</span></div>
+  <div class="kpi"><strong>{{ est.pct_urgente }} %</strong><span>revisiones urgentes</span></div>
+</section>
+<h2>Categorías de señales</h2>
+<div class="rejilla">
+  {% for c in categorias %}
+  <a class="tarjeta" href="/categorias/{{ c.id }}">
+    {% if c.imagen %}<img src="{{ c.imagen }}" alt="" loading="lazy">{% else %}<div class="img-vacia" aria-hidden="true">{{ c.titulo[0] }}</div>{% endif %}
+    <div class="tarjeta-cuerpo"><h3>{{ c.titulo }}</h3><p>{{ c.descripcion }}</p><span class="meta">{{ c.total_senales }} señales</span></div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

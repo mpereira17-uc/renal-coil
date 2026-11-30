@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}Revisiones{% endblock %}
+{% block contenido %}
+<div class="cabeza-pag"><h1>Revisiones</h1><a class="btn btn-prim" href="/revisiones/nueva">Nueva revisión</a></div>
+<form class="filtros" method="get" action="/revisiones">
+  <input type="hidden" name="estado" value="{{ estado }}">
+  <label>Buscar en notas o señales <input type="search" name="q" value="{{ q }}" maxlength="60"></label>
+  <label>Nivel <select name="nivel"><option value="">Todos</option>
+    {% for n in ['ninguno', 'consulta', 'urgente'] %}<option value="{{ n }}" {% if nivel == n %}selected{% endif %}>{{ n|capitalize }}</option>{% endfor %}</select></label>
+  <button class="btn" type="submit">Filtrar</button>
+</form>
+{{ m.estado_filtro('/revisiones', estado) }}
+<div class="tabla-envoltura">
+<table class="tabla">
+  <thead><tr><th>Fecha</th><th>Nivel</th><th>Señales</th><th>Nota</th></tr></thead>
+  <tbody>
+  {% for r in items %}
+  <tr><td><a href="/revisiones/{{ r.id }}">{{ r.fecha|fecha('%d/%m/%Y %H:%M') }}</a></td><td>{{ m.nivel(r.nivel) }}</td>
+      <td>{{ r.senales|map(attribute='texto')|join(', ') or 'Ninguna' }}</td><td>{{ r.nota }}</td></tr>
+  {% else %}<tr><td colspan="4" class="vacio">No hay revisiones que coincidan.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

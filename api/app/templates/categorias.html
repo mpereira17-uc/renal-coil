@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}Categorías{% endblock %}
+{% block contenido %}
+<div class="cabeza-pag"><h1>Categorías</h1><a class="btn btn-prim" href="/categorias/nueva">Nueva categoría</a></div>
+<form class="filtros" method="get" action="/categorias">
+  <input type="hidden" name="estado" value="{{ estado }}">
+  <label>Buscar por título o descripción <input type="search" name="q" value="{{ q }}" maxlength="60"></label>
+  <button class="btn" type="submit">Filtrar</button>
+</form>
+{{ m.estado_filtro('/categorias', estado) }}
+<div class="rejilla">
+  {% for c in items %}
+  <article class="tarjeta {% if c.estado.value == 'inactivo' %}inactiva{% endif %}">
+    {% if c.imagen %}<img src="{{ c.imagen }}" alt="" loading="lazy">{% else %}<div class="img-vacia" aria-hidden="true">{{ c.titulo[0] }}</div>{% endif %}
+    <div class="tarjeta-cuerpo">
+      <h2 class="h3"><a href="/categorias/{{ c.id }}">{{ c.titulo }}</a></h2>
+      <p>{{ c.descripcion }}</p><span class="meta">{{ c.total_senales }} señales activas</span>
+    </div>
+  </article>
+  {% else %}<p class="vacio">No hay categorías {{ 'en el histórico' if estado == 'inactivo' else 'que coincidan' }}.</p>{% endfor %}
+</div>
+{% endblock %}

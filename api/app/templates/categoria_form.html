@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}{{ 'Editar categoría' if item else 'Nueva categoría' }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Estás en"><a href="/categorias">Categorías</a> › {{ 'Editar' if item else 'Nueva' }}</nav>
+<h1>{{ 'Editar categoría' if item else 'Nueva categoría' }}</h1>
+{% if err.general %}<p class="alerta error" role="alert">{{ err.general }}</p>{% endif %}
+<form class="formulario" method="post" enctype="multipart/form-data" novalidate data-validar
+      action="{{ '/categorias/%s/editar'|format(item.id) if item else '/categorias/nueva' }}">
+  <label for="titulo">Título <span class="req">*</span></label>
+  <input id="titulo" name="titulo" required minlength="3" maxlength="80" value="{{ datos.get('titulo', '') }}" aria-describedby="err-titulo">
+  {{ m.campo_error(err, 'titulo') }}
+  <label for="descripcion">Descripción</label>
+  <textarea id="descripcion" name="descripcion" maxlength="200" rows="3">{{ datos.get('descripcion', '') }}</textarea>
+  {{ m.campo_error(err, 'descripcion') }}
+  <label for="imagen">Imagen (PNG, JPG o WEBP, máx. 2 MB)</label>
+  <input id="imagen" name="imagen" type="file" accept="image/png,image/jpeg,image/webp" data-max="2097152">
+  {% if item and item.imagen %}<img class="previa" src="{{ item.imagen }}" alt="Imagen actual">{% endif %}
+  <div class="acciones"><button class="btn btn-prim" type="submit">Guardar</button><a class="btn" href="/categorias">Cancelar</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block titulo %}Señales{% endblock %}
+{% block contenido %}
+<div class="cabeza-pag"><h1>Señales de alerta</h1><a class="btn btn-prim" href="/senales/nueva">Nueva señal</a></div>
+<form class="filtros" method="get" action="/senales">
+  <input type="hidden" name="estado" value="{{ estado }}">
+  <label>Buscar <input type="search" name="q" value="{{ q }}" maxlength="60" placeholder="espuma, hinchazón…"></label>
+  <label>Categoría
+    <select name="categoria_id"><option value="">Todas</option>
+      {% for c in categorias %}<option value="{{ c.id }}" {% if categoria_id == c.id %}selected{% endif %}>{{ c.titulo }}</option>{% endfor %}
+    </select></label>
+  <label>Urgencia
+    <select name="urgente"><option value="">Todas</option><option value="si" {% if urgente == 'si' %}selected{% endif %}>Urgentes</option><option value="no" {% if urgente == 'no' %}selected{% endif %}>No urgentes</option></select></label>
+  <button class="btn" type="submit">Filtrar</button>
+</form>
+{{ m.estado_filtro('/senales', estado) }}
+<div class="tabla-envoltura">
+<table class="tabla">
+  <thead><tr><th>Señal</th><th>Categoría</th><th>Urgencia</th><th>Dato del dataset</th></tr></thead>
+  <tbody>
+  {% for x in items %}
+  <tr><td><a href="/senales/{{ x.id }}">{{ x.texto }}</a></td><td>{{ x.categoria }}</td>
+      <td>{% if x.urgente %}<span class="chip nivel-urgente">Urgente</span>{% else %}<span class="chip">Consulta</span>{% endif %}</td>
+      <td class="pequeno">{{ 'Sí' if x.hallazgo else '—' }}</td></tr>
+  {% else %}<tr><td colspan="4" class="vacio">No hay señales que coincidan.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

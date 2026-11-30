@@ -1,0 +1,5 @@
+id,titulo,descripcion,imagen,estado
+1,Orina,"Cambios en el color, la espuma o la cantidad de orina",/static/img/orina.webp,activo
+2,Hinchazón y cansancio,Señales de que el cuerpo retiene líquidos o de anemia,/static/img/hinchazon.webp,activo
+3,Señales de alarma,Requieren atención médica inmediata,/static/img/alarma.webp,activo
+4,Presión y apetito,Cambios que acompañan con frecuencia a la enfermedad renal,,activo
