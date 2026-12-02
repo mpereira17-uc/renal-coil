@@ -7125,6 +7125,20 @@ function initRouter() {
     vt.ready.catch(()=>{}); vt.updateCallbackDone.catch(()=>{});
     vt.finished.catch(()=>{}).finally(()=>root.classList.remove('vt-route'));
   });
+  // Un enlace a la dirección en la que ya se está (p. ej. «¿Cuándo consultar al médico?» estando en Señales) no
+  // produce hashchange y parecía no hacer nada. Sin subdirección se sube al inicio de la sección; con subdirección
+  // (#aprende/capitulo, #seguimiento/citas…) se vuelve a avisar la ruta para que su módulo haga el salto.
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const link=event.target.closest('a[href^="#"]');
+    if(!link||link.getAttribute('href')!==location.hash)return;
+    event.preventDefault();
+    document.getElementById('main-nav').classList.remove('open');
+    document.getElementById('mobile-menu').setAttribute('aria-expanded','false');
+    const info=currentRoute();
+    if(location.hash.includes('/'))emit(EVENTOS.ROUTE,info);
+    else{window.scrollTo({top:0,behavior:'instant'});document.getElementById('main').focus({preventScroll:true});}
+  });
   document.getElementById('mobile-menu').addEventListener('click',()=>{const open=document.getElementById('main-nav').classList.toggle('open');document.getElementById('mobile-menu').setAttribute('aria-expanded',String(open));});
   document.getElementById('main-nav').addEventListener('keydown',event=>{if(event.key==='Escape'){document.getElementById('main-nav').classList.remove('open');document.getElementById('mobile-menu').setAttribute('aria-expanded','false');document.getElementById('mobile-menu').focus();}});
   applyRoute(true);

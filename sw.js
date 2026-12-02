@@ -1,5 +1,5 @@
 // Caché limitada a la interfaz. JSON de contenido y archivo autónomo quedan fuera.
-const CACHE='coil-ui-v5-20-20261130';
+const CACHE='coil-ui-v5-21-20261202';
 const FILES=[
   "./",
   "./index.html",
